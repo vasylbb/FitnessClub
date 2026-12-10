@@ -28,8 +28,29 @@ while (running)
             Console.WriteLine("Підсумок: абонементи, що завершуються протягом тижня.");
             break;
         case "2":
-            Console.WriteLine("Поки не зроблено.");
+        {
+            // Тариф — 600 грн за місяць; проміжок від 0,5 до 6 місяців.
+            Console.Write("Крок (місяці, наприклад 0,5): ");
+            string input = Console.ReadLine();
+            if (input == null ||
+                !double.TryParse(input.Replace(',', '.'),
+                    System.Globalization.NumberStyles.Float,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out double step) ||
+                double.IsNaN(step) || double.IsInfinity(step) ||
+                step < 0.01 || step > 0.75)
+            {
+                Console.WriteLine("Помилка: крок має бути від 0,01 до 0,75.");
+                break;
+            }
+            Console.WriteLine($"{"Місяці",10}{"Ціна, грн",14}");
+            for (double x = 0.5; x <= 6.0 + 1e-9; x += step)
+            {
+                double price = 600 * x;
+                Console.WriteLine($"{x,10:F2}{price,14:F2}");
+            }
             break;
+        }
         case "3":
             Console.WriteLine("Поки не зроблено.");
             break;
