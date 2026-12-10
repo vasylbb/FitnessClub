@@ -52,8 +52,54 @@ while (running)
             break;
         }
         case "3":
-            Console.WriteLine("Поки не зроблено.");
+        {
+            // Розміри звіту задає користувач.
+            string[] types = {"Базовий", "Денний", "Повний", "Сімейний", "Студентський"};
+            Console.Write("Кількість типів (1–5): ");
+            if (!int.TryParse(Console.ReadLine(), out int rows) ||
+                rows < 1 || rows > types.Length)
+            {
+                Console.WriteLine("Помилка: неправильна кількість типів.");
+                break;
+            }
+            Console.Write("Кількість місяців (1–12): ");
+            if (!int.TryParse(Console.ReadLine(), out int cols) ||
+                cols < 1 || cols > 12)
+            {
+                Console.WriteLine("Помилка: неправильна кількість місяців.");
+                break;
+            }
+
+            // Дані демонстраційні: реального сховища ще немає.
+            int[] totals = new int[12];
+            int grandTotal = 0;
+            Console.WriteLine("Умовна кількість абонементів");
+            Console.Write($"{"Тип", -14}");
+            for (int col = 1; col <= cols; col++)
+                Console.Write($"{col,5}");
+            Console.WriteLine($"{"Разом",8}");
+
+            for (int row = 0; row < rows; row++)
+            {
+                int rowTotal = 0;
+                Console.Write($"{types[row],-14}");
+                for (int col = 0; col < cols; col++)
+                {
+                    int value = (row + 1) * (col + 2);
+                    Console.Write($"{value,5}");
+                    rowTotal += value;
+                    totals[col] += value;
+                }
+                Console.WriteLine($"{rowTotal,8}");
+                grandTotal += rowTotal;
+            }
+
+            Console.Write($"{"Разом",-14}");
+            for (int col = 0; col < cols; col++)
+                Console.Write($"{totals[col],5}");
+            Console.WriteLine($"{grandTotal,8}");
             break;
+        }
         case "0":
             running = false;
             Console.WriteLine("До побачення!");
